@@ -54,7 +54,20 @@ The server runs as a stdio-based MCP server. Add it to your client's MCP configu
 }
 ```
 
-**Claude Code** (`.mcp.json` in your project root):
+**Claude Code** -- per-project (`.mcp.json` in your project root):
+
+```json
+{
+  "mcpServers": {
+    "planner": {
+      "command": "uv",
+      "args": ["run", "--directory", "/path/to/planner", "planner"]
+    }
+  }
+}
+```
+
+**Claude Code** -- global, available to all agents (`~/.claude/settings.json`):
 
 ```json
 {
