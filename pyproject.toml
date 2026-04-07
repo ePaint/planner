@@ -1,0 +1,23 @@
+[project]
+name = "planner"
+version = "0.1.0"
+description = "Personal planner MCP server for tracking tasks, goals, sessions, and plans"
+requires-python = ">=3.12"
+dependencies = [
+    "mcp>=1.0.0",
+    "pydantic>=2.0.0",
+    "anthropic>=0.42.0",
+]
+
+[project.scripts]
+planner = "planner.server:main"
+
+[tool.uv]
+package = true
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/planner"]
